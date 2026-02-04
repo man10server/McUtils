@@ -46,16 +46,7 @@ public class SItemStack {
 
     public static SItemStack fromBase64(String base64){
         try {
-            ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(base64));
-            BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);
-            ItemStack[] items = new ItemStack[dataInput.readInt()];
-
-            for (int i = 0; i < items.length; i++) {
-                items[i] = (ItemStack) dataInput.readObject();
-            }
-
-            dataInput.close();
-            return new SItemStack(items[0]);
+            return new SItemStack(ItemStack.deserializeBytes(Base64Coder.decodeLines(base64)));
         } catch (Exception e) {
             return null;
         }
@@ -63,14 +54,7 @@ public class SItemStack {
 
     public String getBase64(ItemStack item){
         try {
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
-            dataOutput.writeInt(1);
-            dataOutput.writeObject(item);
-            dataOutput.close();
-
-
-            return Base64Coder.encodeLines(outputStream.toByteArray());
+            return Base64Coder.encodeLines(item.serializeAsBytes());
         } catch (Exception e) {
             return null;
         }
