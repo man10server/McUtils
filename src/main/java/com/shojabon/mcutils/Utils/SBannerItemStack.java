@@ -37,7 +37,7 @@ public class SBannerItemStack {
 
     public ItemStack build(){
         ItemMeta item = this.banner.getItemMeta();
-        item.addItemFlags(ItemFlag.HIDE_POTION_EFFECTS);
+        item.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         this.banner.setItemMeta(item);
         return this.banner;
     }
